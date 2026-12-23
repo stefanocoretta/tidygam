@@ -13,14 +13,15 @@
 to be plotted on the $x$-axis. If a string is given, the other numeric
 variables in the model are set to their mean value, unless specific values
 are given in \code{values}. If a character vector of two strings is given, the
-two variables will be taken as the elements of a tensor product smooth.
-This allows the user to plot 2D raster plots.}
+two variables will be taken as the elements of a bivariate smooth (e.g.,
+\code{s(x, y)}) or tensor product smooth/interaction (e.g., \code{te(x, y)} or
+\code{ti(x, y)}). This allows the user to plot 2D raster plots.}
 
 \item{comparison}{Name of a categorical predictor to compare as a string.}
 
-\item{raster_interp}{Whether to linearly interpolate when plotting a tensor
-product smooth/interaction. It makes sense only when \code{series} has two
-variables. The default is \code{FALSE}.}
+\item{raster_interp}{Whether to linearly interpolate when plotting a
+bivariate smooth or tensor product smooth/interaction. It makes sense only
+when \code{series} has two variables. The default is \code{FALSE}.}
 
 \item{...}{Arguments passed to \code{plot()}.}
 }
@@ -47,8 +48,12 @@ plot(preds_2, "x2", "fac") +
   scale_fill_brewer(type = "qual") +
   scale_color_brewer(type = "qual")
 
-# Plotting tensor product smooths/interactions
-model_2 <- gam(y ~ te(x0, x2, by = fac), data = sim_data)
-preds_3 <- predict_gam(model_2)
-preds_3 \%>\% plot(series = c("x0", "x2"), comparison = "fac")
+# Plotting bivariate smooths and tensor product smooths/interactions
+model_2 <- gam(y ~ s(x0, x2, by = fac), data = sim_data)
+preds_3 <- predict_gam(model_2, series = c("x0", "x2"))
+preds_3 \%>\% plot(comparison = "fac")
+
+model_3 <- gam(y ~ te(x0, x2, by = fac), data = sim_data)
+preds_4 <- predict_gam(model_3)
+preds_4 \%>\% plot(series = c("x0", "x2"), comparison = "fac")
 }

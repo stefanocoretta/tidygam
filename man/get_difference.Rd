@@ -21,8 +21,9 @@ get_difference(
 to be plotted on the $x$-axis. If a string is given, the other numeric
 variables in the model are set to their mean value, unless specific values
 are given in \code{values}. If a character vector of two strings is given, the
-two variables will be taken as the elements of a tensor product smooth.
-This allows the user to plot 2D raster plots.}
+two variables will be taken as the elements of a bivariate smooth (e.g.,
+\code{s(x, y)}) or tensor product smooth/interaction (e.g., \code{te(x, y)} or
+\code{ti(x, y)}). This allows the user to plot 2D raster plots.}
 
 \item{compare}{A named list of factor levels to compare.}
 

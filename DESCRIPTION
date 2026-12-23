@@ -31,7 +31,8 @@ Imports: cli,
     tidyr,
     tidyselect
 Suggests: knitr,
-    rmarkdown
+    rmarkdown,
+    testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Language: en-US
 RoxygenNote: 7.3.2

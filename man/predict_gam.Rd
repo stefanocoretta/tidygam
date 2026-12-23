@@ -28,8 +28,9 @@ numeric variables for predicting the response (the default is \code{10}).}
 to be plotted on the $x$-axis. If a string is given, the other numeric
 variables in the model are set to their mean value, unless specific values
 are given in \code{values}. If a character vector of two strings is given, the
-two variables will be taken as the elements of a tensor product smooth.
-This allows the user to plot 2D raster plots.}
+two variables will be taken as the elements of a bivariate smooth (e.g.,
+\code{s(x, y)}) or tensor product smooth/interaction (e.g., \code{te(x, y)} or
+\code{ti(x, y)}). This allows the user to plot 2D raster plots.}
 
 \item{exclude_terms}{Terms to be excluded from the prediction. Term names
 should be given as they appear in the model summary (for example,
@@ -73,7 +74,9 @@ model_3 <- gam(y ~ s(x2, by = fac), data = sim_data_3, family = poisson)
 predict_gam(model_3, length_out = 50)
 predict_gam(model_3, length_out = 50, tran_fun = exp)
 
-# Bivariate smooths
-model_4 <- gam(y ~ te(x1, x2), data = sim_data_1)
-predict_gam(model_4)
+# Bivariate smooths and tensor product smooths
+model_4 <- gam(y ~ s(x1, x2), data = sim_data_1)
+predict_gam(model_4, series = c("x1", "x2"))
+model_5 <- gam(y ~ te(x1, x2), data = sim_data_1)
+predict_gam(model_5, series = c("x1", "x2"))
 }
