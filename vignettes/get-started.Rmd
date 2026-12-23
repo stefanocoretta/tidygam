@@ -258,3 +258,34 @@ predict_gam(
   geom_hline(yintercept = 0) +
   facet_grid(~ stimulus)
 ```
+
+# Bivariate smooths and tensor product smooths
+
+You can pass a character vector of two variable names to `series` in `predict_gam()` and `plot()` to predict and plot 2D raster surfaces. This works for bivariate smooths (`s(x, y)`) as well as tensor product smooths (`te(x, y)`) and tensor product interactions (`ti(x, y)`).
+
+Let's simulate data with `mgcv::gamSim()` and fit a model with a bivariate smooth `s(x0, x2, by = fac)`.
+
+```{r biv-smooth}
+set.seed(10)
+sim_data <- gamSim(4, verbose = FALSE)
+
+biv_gam <- gam(
+  y ~ fac + s(x0, x2, by = fac),
+  data = sim_data
+)
+
+predict_gam(biv_gam, length_out = 25, series = c("x0", "x2")) %>%
+  plot(comparison = "fac", raster_interp = TRUE)
+```
+
+The same two-variable `series` interface works for tensor product smooths `te(x0, x2, by = fac)`.
+
+```{r te-smooth}
+te_gam <- gam(
+  y ~ fac + te(x0, x2, by = fac),
+  data = sim_data
+)
+
+predict_gam(te_gam, length_out = 25, series = c("x0", "x2")) %>%
+  plot(comparison = "fac", raster_interp = TRUE)
+```

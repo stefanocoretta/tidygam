@@ -4,9 +4,9 @@
 #'
 #' @param x A `tidygam` object (see [predict_gam()]).
 #' @param comparison Name of a categorical predictor to compare as a string.
-#' @param raster_interp Whether to linearly interpolate when plotting a tensor
-#'   product smooth/interaction. It makes sense only when `series` has two
-#'   variables. The default is `FALSE`.
+#' @param raster_interp Whether to linearly interpolate when plotting a
+#'   bivariate smooth or tensor product smooth/interaction. It makes sense only
+#'   when `series` has two variables. The default is `FALSE`.
 #' @param ... Arguments passed to `plot()`.
 #' @inheritParams predict_gam
 #'
@@ -32,10 +32,14 @@
 #'   scale_fill_brewer(type = "qual") +
 #'   scale_color_brewer(type = "qual")
 #'
-#' # Plotting tensor product smooths/interactions
-#' model_2 <- gam(y ~ te(x0, x2, by = fac), data = sim_data)
-#' preds_3 <- predict_gam(model_2)
-#' preds_3 %>% plot(series = c("x0", "x2"), comparison = "fac")
+#' # Plotting bivariate smooths and tensor product smooths/interactions
+#' model_2 <- gam(y ~ s(x0, x2, by = fac), data = sim_data)
+#' preds_3 <- predict_gam(model_2, series = c("x0", "x2"))
+#' preds_3 %>% plot(comparison = "fac")
+#'
+#' model_3 <- gam(y ~ te(x0, x2, by = fac), data = sim_data)
+#' preds_4 <- predict_gam(model_3)
+#' preds_4 %>% plot(series = c("x0", "x2"), comparison = "fac")
 plot.tidygam <- function(x, series = NULL, comparison = NULL,
                          raster_interp = FALSE, ...) {
   response <- attr(x, "response")
